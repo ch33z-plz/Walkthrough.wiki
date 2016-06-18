@@ -227,7 +227,7 @@ Decided to check out the **robots.txt**
 
 The *admin112233* directory presented me with a XSS pop-up and redirected to http://www.xss-payloads.com/, so I decided to check out *blogblog* and I have a WordPress site!!!
 
-### WPSCAN
+### WPSCAN/Wordpress
 
 Running WPSCAN it presented a few XSS and  
 ```
@@ -291,6 +291,8 @@ Logging into the site I attempted to create a plugin to upload to set-up a backd
 The Exploit pulled the *wp-config* by default, I was also able to extract the */etc/passwd*..
 
 ![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/wp-config.php/screenshot.png)
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/exploit=-etc-passwd/screenshot.png)
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/exploit=-etc-passwd/screenshot%203.png)
 ![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/exploit=-etc-passwd/-etc-passwd/screenshot.png)
 
 The **wp-config** present me with creds to the database, remembering from our gobuster output they were running *phpmyadmin*. Was able to log into the site and found the **wp-users** database. I downloaded all the hashes and used hashcat to break crack them..
@@ -321,3 +323,69 @@ Running...: 02:23:34:47
 Estimated.: --:--:--:--
 
 ```
+###Shell/Privilege Escalation :
+
+Attempted to uses the credentials that I gathered to see if any user where able to SSH in, but with no success again. From here I figured since I had access to the phpmyadmin database that I could create a database with my own code and use **outfile** to place it into */wp-content/uploads*.
+
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/backdoor/screenshot.png)
+
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/backdoor/screenshot%202.png)
+
+AWESOME!!! My file was uploaded to the */wp-content/uploads/*, I check to see what user the webpage was running as, then uploaded netcat to the */tmp/* directory added executable permissions and launched a reverse shell. 
+
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/backdoor/more/screenshot.png)
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/backdoor/more/screenshot%202.png)
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/shell/screenshot.png)
+
+Well looking around I found some interesting processes running. 
+
+```
+www-data@red:/tmp$ ps aux |grep root
+ps aux |grep root
+..............................
+root      1527  0.0  0.2   5720  2840 ?        S    11:59   0:00 /bin/bash /root/python.sh
+root      1529  0.0  0.2   5724  2948 ?        S    11:59   0:00 /bin/bash /usr/local/src/nc.sh
+root      1531  0.0  0.3   6472  3240 ?        S    11:59   0:00 su -c authbind php -S 0.0.0.0:80 -t /home/www/ &>/dev/null www
+root      1540  0.0  0.3   6472  3256 ?        S    11:59   0:00 su -c cd /home/JKanode; python2 -m SimpleHTTPServer 8888 &>/dev/null JKanode
+root      1542  0.0  0.1   4748  1444 tty1     Ss+  11:59   0:00 /sbin/agetty --noclear tty1 linux
+
+```
+From there I decided to go check out the user *JKanode* home directory, 
+
+```
+www-data@red:/home/JKanode$ls -lah 
+ls -lah
+JKanode:
+total 24K
+drwxr-xr-x  2 JKanode JKanode 4.0K Jun  5 18:25 .
+drwxr-xr-x 32 root    root    4.0K Jun  4 20:13 ..
+-rw-r--r--  1 JKanode JKanode  167 Jun  5 18:25 .bash_history
+-rw-r--r--  1 JKanode JKanode  220 Sep  1  2015 .bash_logout
+-rw-r--r--  1 JKanode JKanode 3.7K Sep  1  2015 .bashrc
+-rw-r--r--  1 JKanode JKanode  675 Sep  1  2015 .profile
+```
+```
+www-data@red:/home/JKanode$ cat .bash_history
+cat .bash_history
+id
+whoami
+ls -lah
+pwd
+ps aux
+sshpass -p thisimypassword ssh JKanode@localhost
+apt-get install sshpass
+sshpass -p JZQuyIN5 peter@localhost
+ps -ef
+top
+kill -9 3747
+exit
+```
+Awesome I have SSH credentials, so I decided to test out JKanode's creds first. Once on as JKanode I checked to see if they were a sudo user. He didn't have any sudo permissions so I decided to switch to the user **peter** and checked his permissions. He was a sudo user! Did a **sudo su** and **ROOT!!!**
+
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/root!/screenshot.png)
+
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/root!/screenshot%202.png)
+
+
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/screenshot%202.png) 
+
