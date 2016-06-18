@@ -169,5 +169,25 @@ root@Ch33z-plz:~# cat note
 Elly, make sure you update the payload information. Leave it in your FTP account once your are done, John.
 ```
 ###HTTP:
+Now moving to the web service on port 80, the page presented me with a **404 NOT FOUND Error**. Decided to run 
+[[gobuster|https://github.com/OJ/gobuster]] to find any hidden directories, the results didn't present anything useful. 
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/port80.png)
 
-[]images/port80.png)
+```
+root@Ch33z-plz:~/gobuster# ./gobuster -u http://192.168.56.160 -w ~/SecLists/Discovery/Web_Content/big.txt 
+
+=====================================================
+Gobuster v1.0 (DIR support by OJ Reeves @TheColonial)
+              (DNS support by Peleus     @0x42424242)
+=====================================================
+[+] Mode         : dir
+[+] Url/Domain   : http://192.168.56.160/
+[+] Threads      : 10
+[+] Wordlist     : /root/SecLists/Discovery/Web_Content/big.txt
+[+] Status codes : 200,204,301,302,307
+=====================================================
+/.bashrc (Status: 200)
+/.profile (Status: 200)
+=====================================================
+
+```
