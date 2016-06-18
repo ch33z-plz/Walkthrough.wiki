@@ -221,4 +221,68 @@ Gobuster v1.0 (DIR support by OJ Reeves @TheColonial)
 
 ```
 
-The *admin112233* directory presented me with a XSS pop-up and redirected to [http://www.xss-payloads.com/]
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/gobuster/screenshot%203.png)
+
+Decided to check out the **robots.txt**
+
+The *admin112233* directory presented me with a XSS pop-up and redirected to http://www.xss-payloads.com/, so I decided to check out *blogblog* and I have a WordPress site!!!
+
+### WPSCAN
+
+Running WPSCAN it presented a few XSS and  
+```
+wpscan -u https://192.168.56.160:12380/blogblog/ --enumerate u
+_______________________________________________________________
+        __          _______   _____                  
+        \ \        / /  __ \ / ____|                 
+         \ \  /\  / /| |__) | (___   ___  __ _ _ __  
+          \ \/  \/ / |  ___/ \___ \ / __|/ _` | '_ \ 
+           \  /\  /  | |     ____) | (__| (_| | | | |
+            \/  \/   |_|    |_____/ \___|\__,_|_| |_|
+
+        WordPress Security Scanner by the WPScan Team 
+                       Version 2.9
+          Sponsored by Sucuri - https://sucuri.net
+   @_WPScan_, @ethicalhack3r, @erwan_lr, pvdl, @_FireFart_
+_______________________________________________________________
+
+[+] URL: https://192.168.56.160:12380/blogblog/
+[+] Started: Sat Jun 18 14:41:06 2016
+
+[!] The WordPress 'https://192.168.56.160:12380/blogblog/readme.html' file exists exposing a version number
+[+] Interesting header: DAVE: Soemthing doesn't look right here
+[+] Interesting header: SERVER: Apache/2.4.18 (Ubuntu)
+[!] Registration is enabled: https://192.168.56.160:12380/blogblog/wp-login.php?action=register
+[+] XML-RPC Interface available under: https://192.168.56.160:12380/blogblog/xmlrpc.php
+[!] Upload directory has directory listing enabled: https://192.168.56.160:12380/blogblog/wp-content/uploads/
+
+[+] WordPress version 4.2.1 identified from advanced fingerprinting
+[!] 18 vulnerabilities identified from the version number
+
+[!] Title: WordPress 4.1-4.2.1 - Genericons Cross-Site Scripting (XSS)
+    Reference: https://wpvulndb.com/vulnerabilities/7979
+    Reference: https://codex.wordpress.org/Version_4.2.2
+[i] Fixed in: 4.2.2
+.......................
+.........................
+[+] Enumerating usernames ...
+[+] Identified the following 10 user/s:
+    +----+---------+-----------------+
+    | Id | Login   | Name            |
+    +----+---------+-----------------+
+    | 1  | john    | John Smith      |
+    | 2  | elly    | Elly Jones      |
+    | 3  | peter   | Peter Parker    |
+    | 4  | barry   | Barry Atkins    |
+    | 5  | heather | Heather Neville |
+    | 6  | garry   | garry           |
+    | 7  | harry   | harry           |
+    | 8  | scott   | scott           |
+    | 9  | kathy   | kathy           |
+    | 10 | tim     | tim             |
+    +----+---------+-----------------+
+
+``` 
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/wpscan/screenshot.png)
+
+
