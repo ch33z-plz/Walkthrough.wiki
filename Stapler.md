@@ -396,9 +396,11 @@ Awesome I have SSH credentials, so I decided to test out JKanode's creds first. 
 
 ![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/screenshot%202.png) 
 
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/root!/screenshot.png)
+
 ![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/root!/screenshot%202.png)
 
-![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/root!/screenshot.png)
+
 
 #Thanks!
 
