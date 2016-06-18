@@ -2,6 +2,18 @@
 ***
 ## Description:
 ```
++---------------------------------------------------------+
+|                                                         |
+|                                  __..--''\              |
+|                          __..--''         \             |
+|                  __..--''          __..--''             |
+|          __..--''          __..--''       |             |
+|          \ o        __..--''____....----""              |
+|           \__..--''\                                    |
+|           |         \                                   |
+|          +----------------------------------+           |
+|          +----------------------------------+           |
+|                                                         |
 +- - - - - - - - - - - - - -|- - - - - - - - - - - - - - -+
 |                                                         |
 | + Average beginner/intermediate VM, only a few twists   |
@@ -382,10 +394,17 @@ exit
 ```
 Awesome I have SSH credentials, so I decided to test out JKanode's creds first. Once on as JKanode I checked to see if they were a sudo user. He didn't have any sudo permissions so I decided to switch to the user **peter** and checked his permissions. He was a sudo user! Did a **sudo su** and **ROOT!!!**
 
-![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/root!/screenshot.png)
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/screenshot%202.png) 
 
 ![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/root!/screenshot%202.png)
 
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/root!/screenshot.png)
 
-![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/priv_esc/bash_history/screenshot%202.png) 
+#Thanks!
+
+Very fun VM, this VM reminded me of the boxes that I encountered during OSCP. 
+Thank you **g0tmi1k, nullmode, rasta_mouse, superkojiman & vulnhub** for another fun challenge! Look forward to doing Stapler 2
+
+
+
 
