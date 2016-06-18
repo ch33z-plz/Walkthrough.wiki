@@ -169,5 +169,5 @@ root@Ch33z-plz:~# cat note
 Elly, make sure you update the payload information. Leave it in your FTP account once your are done, John.
 ```
 ###HTTP:
-![](/root/Documents/stapler_ctf/port 80/screenshot 2.png)
 
+![](/root/Walkthrough.wiki/images/port80.png)
