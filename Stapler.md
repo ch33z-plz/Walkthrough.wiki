@@ -189,5 +189,36 @@ Gobuster v1.0 (DIR support by OJ Reeves @TheColonial)
 /.bashrc (Status: 200)
 /.profile (Status: 200)
 =====================================================
+```
+Looking back at my NMAP results and noticed that there was another web service running on port 12380. 
+
+Browsing to the page it presents me with a **Coming Soon** page. gobuster came back with nothing! UGH!!
+
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/12380-http.png)
+
+After while of looking around the different services I decided to try **HTTPS**, finally I got something that looks promising.
+
+![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/gobuster/screenshot%202.png)
 
 ```
+root@Ch33z-plz:~/gobuster# ./gobuster -u https://192.168.56.160:12380 -w ~/SecLists/Discovery/Web_Content/big.txt 
+
+=====================================================
+Gobuster v1.0 (DIR support by OJ Reeves @TheColonial)
+              (DNS support by Peleus     @0x42424242)
+=====================================================
+[+] Mode         : dir
+[+] Url/Domain   : https://192.168.56.160:12380/
+[+] Threads      : 10
+[+] Wordlist     : /root/SecLists/Discovery/Web_Content/big.txt
+[+] Status codes : 200,204,301,302,307
+=====================================================
+/announcements (Status: 301)
+/javascript (Status: 301)
+/phpmyadmin (Status: 301)
+/robots.txt (Status: 200)
+=====================================================
+
+```
+
+The *admin112233* directory presented me with a XSS pop-up and redirected to [http://www.xss-payloads.com/]
