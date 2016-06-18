@@ -283,6 +283,7 @@ _______________________________________________________________
     +----+---------+-----------------+
 
 ``` 
+From looking at the Wordpress page it looks like John was the admin of the site so I decided to brute force John's password. 
 ![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/https12380/wpscan/screenshot.png)
 
 
