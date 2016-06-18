@@ -1,0 +1,173 @@
+# Stapler Walkthrough
+***
+## Description:
+```
++- - - - - - - - - - - - - -|- - - - - - - - - - - - - - -+
+|                                                         |
+| + Average beginner/intermediate VM, only a few twists   |
+|   + May find it easy/hard (depends on YOUR background)  |
+|   + ...also which way you attack the box                |
+|                                                         |
+| + It SHOULD work on both VMware and Virtualbox          |
+|   + REBOOT the VM if you CHANGE network modes           |
+|   + Fusion users, you'll need to retry when importing   |
+|                                                         |
+| + There are multiple methods to-do this machine         |
+|   + At least two (2) paths to get a limited shell       |
+|   + At least three (3) ways to get a root access        |
+|                                                         |
+| + Made for BsidesLondon 2016                            |
+|   + Slides: https://download.vulnhub.com/media/stapler/ |
+|                                                         |
+| + Thanks g0tmi1k, nullmode, rasta_mouse & superkojiman  |
+|   + ...and shout-outs to the VulnHub-CTF Team =)        |
+|                                                         |
++- - - - - - - - - - - - - - - - - - - - - - - - - - - - -+
+|                                                         |
+|       --[[~~Enjoy. Have fun. Happy Hacking.~~]]--       |
+|                                                         |
++---------------------------------------------------------+
+```
+
+## Initial Discovery: 
+
+```
+root@Ch33z-plz:~# netdiscover -r 192.168.56.0/24
+ Currently scanning: Finished!   |   Screen View: Unique Hosts                 
+                                                                               
+ 8 Captured ARP Req/Rep packets, from 3 hosts.   Total size: 480               
+ _____________________________________________________________________________
+   IP            At MAC Address     Count     Len  MAC Vendor / Hostname      
+ -----------------------------------------------------------------------------
+ 192.168.56.2    00:50:56:f8:ba:0e      6     360  VMware, Inc.                
+ 192.168.56.160  00:0c:29:4c:02:01      1      60  VMware, Inc.           
+ 192.168.56.254  00:50:56:f4:bc:21      1      60  VMware, Inc.  
+``` 
+
+```
+nmap -sT -Pn -n -vv -sV 192.168.56.160 -p-
+
+Starting Nmap 7.12 ( https://nmap.org ) at 2016-06-11 21:59 EDT
+NSE: Loaded 36 scripts for scanning.
+Initiating Connect Scan at 21:59
+Scanning 192.168.56.160 [65535 ports]
+Discovered open port 21/tcp on 192.168.56.160
+Discovered open port 22/tcp on 192.168.56.160
+Discovered open port 80/tcp on 192.168.56.160
+Discovered open port 139/tcp on 192.168.56.160
+Discovered open port 3306/tcp on 192.168.56.160
+Discovered open port 53/tcp on 192.168.56.160
+Connect Scan Timing: About 20.31% done; ETC: 22:00 (0:02:02 remaining)
+Discovered open port 12380/tcp on 192.168.56.160
+Connect Scan Timing: About 48.79% done; ETC: 22:00 (0:01:04 remaining)
+Discovered open port 666/tcp on 192.168.56.160
+Completed Connect Scan at 22:00, 104.32s elapsed (65535 total ports)
+Initiating Service scan at 22:00
+Scanning 8 services on 192.168.56.160
+Completed Service scan at 11:29, 18.66s elapsed (8 services on 1 host)
+NSE: Script scanning 192.168.56.160.
+NSE: Starting runlevel 1 (of 2) scan.
+Initiating NSE at 22:00
+Completed NSE at 22:01, 3.40s elapsed
+NSE: Starting runlevel 2 (of 2) scan.
+Initiating NSE at 22:01
+Completed NSE at 22:01, 1.04s elapsed
+Nmap scan report for 192.168.56.160
+Host is up, received user-set (0.0012s latency).
+Scanned at 2016-06-11 21:59 22:02:54 EDT for 127s
+Not shown: 65523 filtered ports, 4 closed ports
+Reason: 65523 no-responses and 4 conn-refused
+PORT      STATE SERVICE     REASON  VERSION
+21/tcp    open  ftp         syn-ack vsftpd 2.0.8 or later
+22/tcp    open  ssh         syn-ack OpenSSH 7.2p2 Ubuntu 4 (Ubuntu Linux; protocol 2.0)
+53/tcp    open  domain      syn-ack dnsmasq 2.75
+80/tcp    open  http        syn-ack
+139/tcp   open  netbios-ssn syn-ack Samba smbd 3.X (workgroup: RED)
+666/tcp   open  doom?       syn-ack
+3306/tcp  open  mysql       syn-ack MySQL 5.7.12-0ubuntu1
+12380/tcp open  http        syn-ack Apache httpd 2.4.18 ((Ubuntu))
+
+```
+From the initial results begin to enumerate the services: 
+### DNS
+```
+ dig axfr @192.168.56.160
+;; Warning: Message parser reports malformed message packet.
+
+; <<>> DiG 9.9.5-12.1-Debian <<>> axfr @192.168.56.160
+; (1 server found)
+;; global options: +cmd
+.			5	IN	NS	k.root-servers.net.
+.			5	IN	NS	a.root-servers.net.
+.			5	IN	NS	j.root-servers.net.
+.			5	IN	NS	b.root-servers.net.
+.			5	IN	NS	i.root-servers.net.
+.			5	IN	NS	f.root-servers.net.
+.			5	IN	NS	c.root-servers.net.
+.			5	IN	NS	g.root-servers.net.
+.			5	IN	NS	l.root-servers.net.
+.			5	IN	NS	m.root-servers.net.
+.			5	IN	NS	e.root-servers.net.
+.			5	IN	NS	d.root-servers.net.
+.			5	IN	NS	h.root-servers.net.
+a.root-servers.net.	5	IN	A	198.41.0.4
+a.root-servers.net.	5	IN	AAAA	2001:503:ba3e::2:30
+j.root-servers.net.	5	IN	A	192.58.128.30
+b.root-servers.net.	5	IN	A	192.228.79.201
+b.root-servers.net.	5	IN	AAAA	2001:500:84::b
+i.root-servers.net.	5	IN	A	192.36.148.17
+i.root-servers.net.	5	IN	AAAA	2001:7fe::53
+f.root-servers.net.	5	IN	A	192.5.5.241
+c.root-servers.net.	5	IN	A	192.33.4.12
+c.root-servers.net.	5	IN	AAAA	2001:500:2::c
+g.root-servers.net.	5	IN	A	192.112.36.4
+l.root-servers.net.	5	IN	A	199.7.83.42
+l.root-servers.net.	5	IN	AAAA	2001:500:9f::42
+m.root-servers.net.	5	IN	A	202.12.27.33
+;; Query time: 27 msec
+;; SERVER: 192.168.56.160#53(192.168.56.160)
+;; WHEN: Sat Jun 18 11:41:03 EDT 2016
+;; MSG SIZE  rcvd: 512
+
+```
+### FTP: 
+Discovered that ftp allowed anonymous login, the only thing I found was "note" with an interesting message, keep that in mind of later.
+
+```
+ftp 192.168.56.160 
+Connected to 192.168.56.160.
+220-
+220-|-----------------------------------------------------------------------------------------|
+220-| Harry, make sure to update the banner when you get a chance to show who has access here |
+220-|-----------------------------------------------------------------------------------------|
+220-
+220 
+Name (192.168.56.160:root): anonymous         
+331 Please specify the password.
+Password:
+230 Login successful.
+Remote system type is UNIX.
+Using binary mode to transfer files.
+ftp> ls
+200 PORT command successful. Consider using PASV.
+150 Here comes the directory listing.
+-rw-r--r--    1 0        0             107 Jun 03 23:06 note
+226 Directory send OK.
+ftp> bin
+200 Switching to Binary mode.
+ftp> get note
+local: note remote: note
+200 PORT command successful. Consider using PASV.
+150 Opening BINARY mode data connection for note (107 bytes).
+226 Transfer complete.
+107 bytes received in 0.00 secs (68.5195 kB/s)
+ftp> exit
+221 Goodbye.
+```
+```
+root@Ch33z-plz:~# cat note
+Elly, make sure you update the payload information. Leave it in your FTP account once your are done, John.
+```
+###HTTP:
+![](/root/Documents/stapler_ctf/port 80/screenshot 2.png)
+
