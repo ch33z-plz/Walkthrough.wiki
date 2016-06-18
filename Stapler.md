@@ -170,4 +170,4 @@ Elly, make sure you update the payload information. Leave it in your FTP account
 ```
 ###HTTP:
 
-![](/root/Walkthrough.wiki/images/port80.png)
+[]images/port80.png)
