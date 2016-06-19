@@ -241,7 +241,7 @@ The *admin112233* directory presented me with a XSS pop-up and redirected to htt
 
 ### WPSCAN/Wordpress
 
-Running WPSCAN it presented a few XSS and  
+Running WPSCAN it presented with me with all the user's that were authorized to the WordPress site.
 ```
 wpscan -u https://192.168.56.160:12380/blogblog/ --enumerate u
 _______________________________________________________________
