@@ -196,9 +196,9 @@ yomama:x:1003:1003::/home/yomama:/bin/bash
 
 ### Webmin
 
-Not being able to get much else back from the site on port 80, I went back to my scan and noticed we had another web service on port 10000. Upon arrival I discovered it was Webmin! Doing some research for known exploits I came across this one on[[Exploit-db|https://www.exploit-db.com/exploits/2017/]], but instead of using the perl script I decided to do it manually and verified it was vulnerable to a file inclusion here as well by getting the passwd file. For just giggles I wanted to see if there was a possibility if I could grab the **/etc/shadow** file. 
+Not being able to get much else back from the site on port 80, I went back to my scan and noticed we had another web service on port 10000. Upon arrival I discovered it was Webmin! Doing some research for known exploits I came across this one on [[Exploit-db|https://www.exploit-db.com/exploits/2017/]], but instead of using the Perl script I decided to do it manually and verified it was vulnerable to a file inclusion here as well by getting the passwd file. For just giggles I wanted to see if there was a possibility if I could grab the **/etc/shadow** file. 
 
-**WHAT!!! NO F'ing WAY!!!** it actually returned the shadow file to me. 
+**WHAT!!! NO F'ing WAY!!!** it actually returned the shadow file to me.
 ```
 root:$1$LKrO9Q3N$EBgJhPZFHiKXtK0QRqeSm/:14041:0:99999:7:::
 daemon:*:14040:0:99999:7:::
@@ -280,7 +280,7 @@ $cfg['Servers'][$i]['verbose']       = '';          // Verbose name for this hos
 
 ```
 
-Thinking back to Webmin and how I was able to grab the shadow file it has to be running with elevated permissions, so to verify i check out the directory and my suspicions were correct!! 
+Thinking back to Webmin and how I was able to grab the shadow file it has to be running with elevated permissions, so to verify I checked out the **var** directory and my suspicions were correct the web application is running as root!! 
 
 ```
 vmware@ubuntuvm:~$ ls -lah /var/
