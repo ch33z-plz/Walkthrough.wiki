@@ -156,7 +156,7 @@ END_TIME: Thu May 18 18:07:18 2017
 DOWNLOADED: 4612 - FOUND: 6
 
 ```
-The php directory looked interesting, so I decided to check it out which lead me to a **phpMyAdmin** but required credentials. SO moving back to the index page, while fuzzing the page found that Name parameter was vulnerable to Cross-Site Scripting but that isn't going to help getting in the box. 
+The php directory looked interesting, so I decided to check it out which lead me to a **phpMyAdmin** but required credentials. SO moving back to the index page, while fuzzing the page found that the Name parameter was vulnerable to Cross-Site Scripting but that isn't going to help getting in the box. 
 
 So I continued fuzzing the parameters and received the following error after putting a single tick on the back-end of the connect parameter: 
 
@@ -196,7 +196,7 @@ yomama:x:1003:1003::/home/yomama:/bin/bash
 
 ### Webmin
 
-Not being able to get much else back from the site on port 80, I went back to my scan and noticed we had another web service on port 10000. Upon arrival I discovered it was Webmin! Doing some research for known exploits I came across this one on [[Exploit-db|https://www.exploit-db.com/exploits/2017/]], but instead of using the Perl script I decided to do it manually and verified it was vulnerable to a file inclusion here as well by getting the passwd file. For just giggles I wanted to see if there was a possibility if I could grab the **/etc/shadow** file. 
+Not being able to get much else back from the site on port 80, I went back to my scan and noticed we had another web service on port 10000. Upon arrival I discovered it was Webmin! Doing some research for known exploits I came across this one on [[Exploit-db|https://www.exploit-db.com/exploits/2017/]], but instead of using the Perl script I decided to do it manually and verified it was vulnerable to a file inclusion by getting the passwd file again. For just giggles I wanted to see if there was a possibility of could grabbing the **/etc/shadow** file. 
 
 **WHAT!!! NO F'ing WAY!!!** it actually returned the shadow file to me.
 ```
@@ -231,7 +231,7 @@ yomama:$1$tI4FJ.kP$wgDmweY9SAzJZYqW76oDA.:14041:0:99999:7:::
 
 Now that I have both the passwd and shadow file, I remember that SSH was available and maybe using  [John](http://www.openwall.com/john/) I can crack one of the users password that will allow access to ssh in. 
 
-It took about an hour but john ended up returning the user **vmware** with the password **h4ckm3**
+It took about an 10 minutes using **rockyou.txt** but john ended up returning the user **vmware** with the password **h4ckm3**
 
 ```
 [root~/Documents/pWnOS]# unshadow passwd.txt shadow.txt > pwnos-pass.txt
