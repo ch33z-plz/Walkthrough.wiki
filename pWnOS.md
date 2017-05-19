@@ -328,7 +328,7 @@ my $port = 443;
 
 ```
 
-Added executable permission to the file and using the Webmin exploit to call the reverse shell that I added to the vmware's home directory and once the shell connected I had root permission! ### **BOOM GAME OVER!!!**
+Added executable permission to the file and using the Webmin exploit to call the reverse shell that I added to the vmware's home directory and once the shell connected I had root permission! **BOOM GAME OVER!!!**
 
 ![](https://github.com/ch33z-plz/Walkthrough/blob/master/images/pWnOS/reverse-shell.PNG)
 
