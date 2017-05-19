@@ -156,7 +156,7 @@ END_TIME: Thu May 18 18:07:18 2017
 DOWNLOADED: 4612 - FOUND: 6
 
 ```
-The php directory looked interesting, so I decided to check it out which lead me to a **phpMyAdmin** but required credentials. SO moving back to the index page, while fuzzing the page found that the Name parameter was vulnerable to Cross-Site Scripting but that isn't going to help getting in the box. [[images/xss.PNG]]
+The php directory looked interesting, so I decided to check it out which lead me to a **phpMyAdmin** but required credentials. SO moving back to the index page, while fuzzing the page found that the Name parameter was vulnerable to Cross-Site Scripting but that isn't going to help getting in the box. ![](https://raw.githubusercontent.com/wiki/ch33z-plz/Walkthrough/images/xss.png)
 
 So I continued fuzzing the parameters and received the following error after putting a single tick on the back-end of the connect parameter: 
 
